@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import gateway from '../assets/gateway-concept.webp';
+import workshop from '../assets/bike-shop.webp';
+
+const title = 'AI Phone | An AI receptionist on your business number';
+const description = 'AI Phone answers when your team is busy or the office is closed. Capture leads and book appointments on the business phone and number you already use.';
+const features = [
+  {
+    title: 'Cover the calls your team can’t take',
+    body: 'Let staff pick up first. If nobody answers within the time you set, AI Phone steps in. It can answer after hours, too.',
+  },
+  {
+    title: 'Give every enquiry a next step',
+    body: 'Capture the caller’s details and what they need. Your team gets a clear note to follow up on when they’re free.',
+  },
+  {
+    title: 'Book while the caller is on the line',
+    body: 'Offer available times from your business calendar and save the confirmed appointment during the call.',
+  },
+  {
+    title: 'Help customers in their language',
+    body: 'The AI receptionist can handle calls in multiple languages. Ask about language availability for your pilot.',
+  },
+];
+---
+<SiteLayout {title} {description}>
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Your AI receptionist, on your own number.</h1>
+      <p>When your team is busy or the office is closed, AI Phone answers calls, captures leads and books appointments. Your staff can focus on the customer in front of them.</p>
+      <div class="actions">
+        <a class="button button-primary" href="/support/#pilot">Explore pilot access <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#features">See what it does</a>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <Image
+        src={gateway}
+        widths={[440, 720, 1040, 1440]}
+        sizes="(max-width: 736px) 90vw, (max-width: 1440px) 45vw, 630px"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        alt="Illustration of a compact AI Phone Gateway next to a business smartphone."
+      />
+      <figcaption class="hero-caption">
+        <div class="call-note">
+          <span class="note-mark" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <div>
+            <small>Example call</small>
+            <strong>Appointment booked</strong>
+            <span>Bike service confirmed for Friday at 10 am.</span>
+          </div>
+        </div>
+        <span class="device-caption">Illustrative gateway setup</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="shell">
+    <ul class="product-facts" role="list" aria-label="How AI Phone fits your business">
+      <li>Keep your business number</li>
+      <li>Use your existing phone and SIM</li>
+      <li>Own your AI Phone Gateway</li>
+    </ul>
+  </div>
+
+  <section class="shell features" id="features" aria-labelledby="features-title">
+    <div class="section-intro">
+      <h2 id="features-title">Keep business moving when the phone rings.</h2>
+      <p>Choose when AI Phone answers and what it can do for your callers.</p>
+    </div>
+    <div class="feature-grid">
+      {features.map((feature) => (
+        <article class="feature">
+          <h3>{feature.title}</h3>
+          <p>{feature.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="number-band" aria-labelledby="number-title">
+    <div class="shell number-inner">
+      <Image
+        src={workshop}
+        widths={[440, 720, 1040]}
+        sizes="(max-width: 736px) 90vw, 44vw"
+        format="webp"
+        loading="lazy"
+        alt="A mechanic works on a bicycle while the shop phone rests on the counter."
+      />
+      <div class="number-copy">
+        <h2 id="number-title">Your number stays yours.</h2>
+        <p>Pair the AI Phone Gateway with your compatible business phone and keep receiving calls on the same number and SIM. You can set it up without a VoIP service, SIP trunk or IVR phone menu.</p>
+        <p>If you stop using AI Phone, your gateway, number and carrier account are yours to keep.</p>
+        <a class="button" href="/setup/">See how setup works <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="pricing-intro">
+      <h2 id="pricing-title">Own the gateway. Pay based on call usage.</h2>
+      <p>Pricing is still being finalized. The pilot is by invitation.</p>
+      <a class="button button-primary" href="/support/#pilot">Explore pilot access <span aria-hidden="true">→</span></a>
+    </div>
+    <dl class="price-model">
+      <div>
+        <dt>One-time hardware purchase</dt>
+        <dd>Buy the AI Phone Gateway and use it with the business handset and carrier service you already have.</dd>
+      </div>
+      <div>
+        <dt>Usage-based software subscription</dt>
+        <dd>The planned subscription is based on how much you use the AI receptionist for calls.</dd>
+      </div>
+    </dl>
+  </section>
+</SiteLayout>
