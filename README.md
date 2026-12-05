@@ -54,6 +54,19 @@ counter, with warm window light. It is labeled as an illustration on the site.
 `src/assets/bike-shop.webp` depicts a bike mechanic at work with a phone on
 the counter.
 
+## Preview the real dashboard sign-in
+
+Set `PUBLIC_DASHBOARD_URL` in `.env` to the trusted HTTPS origin of the live
+platform. Build and preview the site on your presentation computer.
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4321
+```
+
+Open `http://127.0.0.1:4321/` and choose **Dashboard sign-in**. This opens the
+same platform account and appliance workspace used by the Android app.
+
 ## Publish
 
 Confirm the publishing domain, support and pilot destinations, and market,
@@ -63,8 +76,10 @@ gateway imagery for launch.
 
 Use the dedicated `ai-phone-website` Worker in the account that owns the
 approved domain. Add the confirmed host to `wrangler.jsonc` under `routes`
-with `"custom_domain": true`. Set the build values above, then run
-`npm run deploy` with Wrangler authenticated to that account. Check the
+with `"custom_domain": true`. Set the build values above and run
+`npm run build:release` to check them. The release build requires the HTTPS
+site origin and actionable support and pilot destinations. Run `npm run deploy`
+with Wrangler authenticated to that account when the release is approved. Check the
 product, setup and support pages on the custom domain after deploying.
 The site only requires the prebuilt static assets. The configuration keeps
 the default workers.dev and version preview URLs disabled.

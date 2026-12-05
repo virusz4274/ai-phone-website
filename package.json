@@ -9,10 +9,11 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
+    "build:release": "astro build --mode release",
     "preview": "astro preview",
     "preview:workers": "wrangler dev --local --ip 127.0.0.1",
     "check:workers": "wrangler deploy --dry-run",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build:release && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.0",
